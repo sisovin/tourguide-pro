@@ -1,50 +1,47 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: (initial) → 1.0.0
+- List of modified principles: All principles added (Cross-Platform Mobile Development, Modern Web Technologies, Robust Backend Architecture, Admin Dashboard Excellence, Data Integrity and Performance)
+- Added sections: Technology Stack and Environment, Development Workflow
+- Removed sections: None
+- Templates requiring updates: plan-template.md (constitution check updated), spec-template.md (constitution compliance section added), tasks-template.md (constitution reference added)
+- Follow-up TODOs: None
+-->
+
+# TourGuide Pro - Android Mobile + iOS Mobile Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Cross-Platform Mobile Development
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Utilize Kotlin Multiplatform Mobile (KMM) for shared business logic between Android and iOS platforms, ensuring code reusability, consistency, and reduced development time. Shared modules must be independently testable and follow platform-specific best practices.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Modern Web Technologies
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Implement web interfaces using Next.js 15.5.2 with React 19.2 and App Router, styled with Tailwind CSS v4 and ShadCN UI components. Ensure responsive design, accessibility, and performance optimization for web applications.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Robust Backend Architecture
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Develop backend services using Ktor framework, integrated with Prisma ORM for type-safe database operations on MongoDB. APIs must be RESTful, secure, and scalable, with proper error handling and logging.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Admin Dashboard Excellence
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Create advanced admin dashboards using native PHP 8.4.5 CLI with JavaScript enhancements and Tailwind CSS v4 styling. Dashboards must provide comprehensive management capabilities with intuitive UI and real-time data updates.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Data Integrity and Performance
+
+Employ Prisma ORM with MongoDB for schema definition, migrations, and data operations. Ensure data consistency, efficient querying, and scalability. All database interactions must be type-safe and optimized.
+
+## Technology Stack and Environment
+
+Development must use VS Code on Windows 11 with Android SDK installed. Target platforms include Android (API 24+), iOS (via KMM), Web (modern browsers). All components must adhere to specified versions: Next.js 15.5.2, React 19.2, PHP 8.4.5, Ktor latest stable, Prisma latest, MongoDB latest.
+
+## Development Workflow
+
+Follow TDD principles for all code. Use Gradle for KMM builds, npm for web, composer for PHP. Testing includes unit tests for shared code, integration tests for APIs, and UI tests for mobile/web. Deployment requires automated builds and environment-specific configurations.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Constitution supersedes all practices. Amendments require consensus and documentation. All code must comply with principles; violations require justification. Use project-document.md for runtime guidance.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-10-10 | **Last Amended**: 2025-10-10

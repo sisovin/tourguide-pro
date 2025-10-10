@@ -31,7 +31,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Must utilize Kotlin Multiplatform Mobile (KMM) for shared business logic between Android and iOS platforms
+- Must implement web interfaces using Next.js 15.5.2 with React 19.2 and App Router, styled with Tailwind CSS v4 and ShadCN UI components
+- Must develop backend services using Ktor framework, integrated with Prisma ORM for type-safe database operations on MongoDB
+- Must create admin dashboards using native PHP 8.4.5 CLI with JavaScript enhancements and Tailwind CSS v4 styling
+- Must employ Prisma ORM with MongoDB for schema definition, migrations, and data operations
+- Must follow TDD principles for all code development
+- Must use Gradle for KMM builds, npm for web, composer for PHP
+- Must include unit tests for shared code, integration tests for APIs, and UI tests for mobile/web
+- Must adhere to specified technology stack versions and development environment (VS Code on Windows 11 with Android SDK)
 
 ## Project Structure
 

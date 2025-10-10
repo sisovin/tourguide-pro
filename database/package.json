@@ -1,0 +1,19 @@
+{
+    "name": "tourguide-pro-database",
+    "version": "1.0.0",
+    "description": "Database schema and migrations for TourGuide Pro",
+    "main": "index.js",
+    "scripts": {
+        "generate": "prisma generate",
+        "push": "prisma db push",
+        "studio": "prisma studio",
+        "migrate": "prisma migrate dev",
+        "reset": "prisma migrate reset --force"
+    },
+    "dependencies": {
+        "@prisma/client": "^5.7.0"
+    },
+    "devDependencies": {
+        "prisma": "^5.7.0"
+    }
+}
