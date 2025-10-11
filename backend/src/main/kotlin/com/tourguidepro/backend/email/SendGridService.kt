@@ -46,14 +46,24 @@ class SendGridService(private val apiKey: String) {
         sendEmail(to, subject, htmlContent)
     }
 
-    fun sendWelcomeEmail(to: String, userName: String) {
+    fun sendWelcomeEmail(to: String, userName: String, userType: String = "TOURIST") {
         val subject = "Welcome to TourGuide Pro!"
+        val roleMessage = when (userType) {
+            "SUPER_ADMIN" -> "As our first user, you've been granted Super Admin privileges. You have full access to manage the platform."
+            "ADMIN" -> "You have admin privileges to help manage the platform."
+            "GUIDE" -> "As a tour guide, you can create and manage your own tours."
+            else -> "Start exploring amazing tours and experiences."
+        }
+
         val htmlContent = """
             <html>
-            <body>
-                <h2>Welcome, $userName!</h2>
-                <p>Thank you for joining TourGuide Pro.</p>
-                <p>Start exploring amazing tours and experiences.</p>
+            <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <h2 style="color: #2563eb;">Welcome to TourGuide Pro, $userName!</h2>
+                <p>Thank you for joining our community of travel enthusiasts.</p>
+                <p>$roleMessage</p>
+                <p>We're excited to have you on board!</p>
+                <br>
+                <p>Best regards,<br>The TourGuide Pro Team</p>
             </body>
             </html>
         """.trimIndent()

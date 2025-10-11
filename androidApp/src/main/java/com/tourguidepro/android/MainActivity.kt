@@ -6,10 +6,12 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.tourguidepro.android.tours.TourListScreen
+import com.tourguidepro.android.tours.TourDetailScreen
+import com.tourguidepro.android.booking.BookingScreen
+import com.tourguidepro.shared.models.Tour
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,25 +22,53 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Greeting("TourGuide Pro")
+                    TourGuideProApp()
                 }
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+sealed class Screen {
+    object TourList : Screen()
+    data class TourDetail(val tour: Tour) : Screen()
+    data class Booking(val tour: Tour) : Screen()
 }
 
-@Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
-    MaterialTheme {
-        Greeting("Android")
+fun TourGuideProApp() {
+    var currentScreen by remember { mutableStateOf<Screen>(Screen.TourList) }
+
+    when (val screen = currentScreen) {
+        is Screen.TourList -> {
+            TourListScreen(
+                onTourClick = { tour ->
+                    currentScreen = Screen.TourDetail(tour)
+                }
+            )
+        }
+        is Screen.TourDetail -> {
+            TourDetailScreen(
+                tour = screen.tour,
+                onBackClick = {
+                    currentScreen = Screen.TourList
+                },
+                onBookClick = { tour ->
+                    currentScreen = Screen.Booking(tour)
+                }
+            )
+        }
+        is Screen.Booking -> {
+            BookingScreen(
+                tour = screen.tour,
+                onBackClick = {
+                    currentScreen = Screen.TourDetail(screen.tour)
+                },
+                onBookingComplete = {
+                    // Reset to tour list after successful booking
+                    currentScreen = Screen.TourList
+                }
+            )
+        }
     }
 }

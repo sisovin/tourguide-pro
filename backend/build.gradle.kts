@@ -1,7 +1,7 @@
 plugins {
-    kotlin("jvm") version "1.9.0"
+    kotlin("jvm") version "1.9.21"
     application
-    kotlin("plugin.serialization") version "1.9.0"
+    kotlin("plugin.serialization") version "1.9.21"
 }
 
 group = "com.tourguidepro"
@@ -23,6 +23,8 @@ dependencies {
     implementation("com.google.firebase:firebase-admin:9.2.0")
     implementation("com.sendgrid:sendgrid-java:4.9.3")
     implementation("ch.qos.logback:logback-classic:1.4.7")
+    implementation("at.favre.lib:bcrypt:0.10.2")
+    implementation(project(":shared"))
 
     // JWT support
     implementation("io.ktor:ktor-server-auth-jwt:2.3.0")
@@ -36,7 +38,7 @@ dependencies {
 }
 
 application {
-    mainClass.set("ApplicationKt")
+    mainClass.set("com.tourguidepro.backend.ApplicationKt")
 }
 
 tasks.test {
@@ -44,5 +46,5 @@ tasks.test {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
 }

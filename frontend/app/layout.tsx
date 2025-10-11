@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -13,8 +15,12 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en">
-            <body className="antialiased">
-                {children}
+            <body className="antialiased min-h-screen flex flex-col" suppressHydrationWarning={true}>
+                <Header />
+                <main className="flex-1">
+                    {children}
+                </main>
+                <Footer />
             </body>
         </html>
     )

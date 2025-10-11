@@ -4,6 +4,7 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import com.auth0.jwt.exceptions.JWTVerificationException
 import com.auth0.jwt.interfaces.DecodedJWT
+import com.auth0.jwt.JWTVerifier
 import java.util.*
 
 class JwtService(private val secret: String) {
@@ -53,5 +54,12 @@ class JwtService(private val secret: String) {
 
     fun getRoleFromToken(token: String): String? {
         return verifyToken(token)?.getClaim("role")?.asString()
+    }
+
+    fun getVerifier(): JWTVerifier {
+        return JWT.require(algorithm)
+            .withIssuer(issuer)
+            .withAudience(audience)
+            .build()
     }
 }

@@ -19,5 +19,7 @@
         "redhat.java",
         "ms-vscode.makefile-tools",
         "prisma.prisma"
-    ]
+    ],
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic"
 }
